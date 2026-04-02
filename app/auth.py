@@ -41,3 +41,20 @@ def get_usuario_atual(token: str = Depends(oauth2_scheme)):
         return username
     except JWTError:
         raise exc
+
+
+def get_usuario_com_role(token: str = Depends(oauth2_scheme)):
+    exc = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Token inválido ou expirado",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        username: str = payload.get("sub")
+        role: str = payload.get("role", "vendedor")
+        if username is None:
+            raise exc
+        return {"username": username, "role": role}
+    except JWTError:
+        raise exc

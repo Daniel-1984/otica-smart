@@ -5,8 +5,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from app.database import init_db
 from app.routes import clientes, produtos, vendas, dashboard, auth
+from app.routes import ordens, receitas, caixa, fornecedores, agendamentos, usuarios, relatorios
 
-app = FastAPI(title='Ótica Smart API', version='1.0.0')
+app = FastAPI(title='Ótica Smart API', version='2.0.0')
 
 app.add_middleware(
     CORSMiddleware,
@@ -33,6 +34,13 @@ app.include_router(clientes.router, prefix='/api')
 app.include_router(produtos.router, prefix='/api')
 app.include_router(vendas.router, prefix='/api')
 app.include_router(dashboard.router, prefix='/api')
+app.include_router(ordens.router, prefix='/api')
+app.include_router(receitas.router, prefix='/api')
+app.include_router(caixa.router, prefix='/api')
+app.include_router(fornecedores.router, prefix='/api')
+app.include_router(agendamentos.router, prefix='/api')
+app.include_router(usuarios.router, prefix='/api')
+app.include_router(relatorios.router, prefix='/api')
 
 # Serve o frontend React (deve ser o último)
 STATIC_DIR = Path(__file__).resolve().parent.parent / 'static'

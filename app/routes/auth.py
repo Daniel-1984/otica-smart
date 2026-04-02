@@ -21,5 +21,5 @@ def login(form: OAuth2PasswordRequestForm = Depends()):
             detail='Usuário ou senha incorretos',
         )
 
-    token = criar_token({'sub': row['username']})
-    return {'access_token': token, 'token_type': 'bearer'}
+    token = criar_token({'sub': row['username'], 'role': row['role']})
+    return {'access_token': token, 'token_type': 'bearer', 'role': row['role']}
